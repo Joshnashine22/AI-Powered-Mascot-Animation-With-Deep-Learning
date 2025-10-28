@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MascotAI Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎭 MascotAI - Upload Your Mascot</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <label for="mascot_image">Select Mascot Image:</label>
+            <input type="file" name="mascot_image" id="mascot_image" required>
+            
+            <label for="text">Enter Text / Emotion:</label>
+            <textarea name="text" id="text" rows="4" placeholder="Enter text for mascot voice..." required></textarea>
+            
+            <button type="submit">Generate Animation & Voice</button>
+        </form>
+    </div>
+</body>
+</html>

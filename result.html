@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mascot Animation Result</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: #f0f2f5;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      color: #222;
+    }
+    .media-container {
+      margin: 25px 0;
+    }
+    img, video, audio {
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      max-width: 90%;
+    }
+    video {
+      width: 400px;
+      height: 400px;
+    }
+    .info {
+      font-size: 18px;
+      margin-top: 15px;
+      color: #555;
+    }
+    .info p {
+      margin: 8px 0;
+    }
+    @media (max-width: 500px) {
+      video {
+        width: 90%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 Cartoon & Realistic Mascot Animation</h1>
+
+  <div class="media-container">
+    <h3>Your Mascot:</h3>
+    <img src="{{ url_for('static', filename='uploads/' + image_file) }}" alt="Mascot Image">
+  </div>
+
+  <div class="media-container">
+    <h3>Generated Voice:</h3>
+    <audio id="voicePlayer" controls autoplay>
+      <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/mpeg">
+      Your browser does not support HTML audio.
+    </audio>
+  </div>
+
+  <div class="media-container">
+    <h3>Simulated 3D Animation:</h3>
+    <video id="animVideo" muted loop>
+      <source src="{{ url_for('static', filename='animation/' + animation_file) }}" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+  </div>
+
+  <div class="info">
+    <p><strong>Emotion detected:</strong> {{ emotion['emotion'] }} (Confidence: {{ emotion['confidence'] }})</p>
+    <p><strong>Your Text:</strong> "{{ text_output }}"</p>
+  </div>
+
+  <script>
+    // Sync video playback with audio
+    const audio = document.getElementById('voicePlayer');
+    const video = document.getElementById('animVideo');
+
+    audio.addEventListener('play', () => {
+      video.play();
+    });
+
+    audio.addEventListener('pause', () => {
+      video.pause();
+    });
+
+    audio.addEventListener('ended', () => {
+      video.pause();
+    });
+  </script>
+</body>
+</html>
