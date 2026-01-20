@@ -1,4 +1,4 @@
-
+#Import Libraries
 from flask import Flask, render_template, request, url_for
 from voice_generator import VoiceGenerator
 from mascot_cnn import MascotFeatureExtractor
@@ -90,3 +90,4 @@ def index():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
